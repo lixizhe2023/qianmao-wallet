@@ -1,0 +1,105 @@
+
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>钱猫钱包</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
+header{padding:22px;background:#17243a;font-size:23px;font-weight:bold}
+header span{color:#39d6a0}
+main{padding:18px;max-width:600px;margin:auto}
+.card{background:#1c2940;border-radius:16px;padding:20px;margin-bottom:18px}
+.small{color:#aab6ca;font-size:14px}
+.balance{font-size:32px;font-weight:bold;margin:14px 0}
+button{border:0;border-radius:10px;padding:13px 18px;background:#27c995;color:#071b19;font-size:16px;font-weight:bold}
+button.secondary{background:#34445e;color:white}
+.actions{display:flex;gap:10px;flex-wrap:wrap}
+.asset{display:flex;justify-content:space-between;padding:16px 0;border-bottom:1px solid #34445e}
+h3{margin-top:0}
+input{width:100%;padding:14px;margin:8px 0 15px;border:1px solid #465873;border-radius:9px;background:#101a2b;color:white;font-size:16px}
+section{margin-bottom:22px}
+nav{position:sticky;bottom:0;background:#17243a;display:flex;justify-content:space-around;padding:15px 4px}
+nav a{color:#dce7f7;text-decoration:none;font-size:13px}
+.note{color:#f3c66b;font-size:13px;line-height:1.7}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>🐱 <span>钱猫钱包</span></header>
+<main>
+<section class="card">
+<div class="small">钱包总资产（演示）</div>
+<div class="balance">$ 0.00</div>
+<div class="actions">
+<button onclick="show('receive')">收款</button>
+<button class="secondary" onclick="show('send')">转账</button>
+</div>
+</section>
+
+<section class="card">
+<h3>我的资产</h3>
+<div class="asset"><span>💧 XRP</span><b>0 XRP</b></div>
+<div class="asset"><span>💵 USDT</span><b>0 USDT</b></div>
+</section>
+
+<section id="receive" class="card hidden">
+<h3>收款</h3>
+<p>收款地址将在连接真实钱包后显示。</p>
+<p class="small">请确认币种和网络一致，再向对方提供地址。</p>
+<button class="secondary" onclick="hideAll()">返回</button>
+</section>
+
+<section id="send" class="card hidden">
+<h3>转账</h3>
+<label>收款地址</label>
+<input placeholder="请输入对方钱包地址">
+<label>转账金额</label>
+<input type="number" placeholder="请输入金额">
+<p class="note">当前为演示页面，不会发送真实交易。</p>
+<button onclick="alert('演示版本暂不支持真实转账')">确认转账</button>
+<button class="secondary" onclick="hideAll()">返回</button>
+</section>
+
+<section class="card">
+<h3>交易记录</h3>
+<p class="small">暂时没有交易记录</p>
+</section>
+
+<section class="card">
+<h3>安全中心</h3>
+<p>• 钱包私钥由用户自己保管</p>
+<p>• 不要向任何人透露助记词</p>
+<p>• 转账前请仔细核对地址和网络</p>
+</section>
+
+<section class="card">
+<h3>管理员后台预览</h3>
+<p>买入开关：演示</p>
+<p>卖出开关：演示</p>
+<p>转账开关：演示</p>
+<p>手续费设置：演示</p>
+<p class="note">正式后台需要独立登录、权限验证和安全审计。</p>
+</section>
+</main>
+<nav>
+<a href="#">钱包首页</a>
+<a href="#receive" onclick="show('receive')">收款</a>
+<a href="#send" onclick="show('send')">转账</a>
+<a href="#admin">管理</a>
+</nav>
+<script>
+function show(id){
+hideAll();
+document.getElementById(id).classList.remove('hidden');
+document.getElementById(id).scrollIntoView({behavior:'smooth'});
+}
+function hideAll(){
+document.getElementById('receive').classList.add('hidden');
+document.getElementById('send').classList.add('hidden');
+}
+</script>
+</body>
+</html>
